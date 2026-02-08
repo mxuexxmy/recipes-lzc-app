@@ -1,0 +1,54 @@
+{
+  "name": "Tandoor",
+  "package": "xyz.mxue.tandoorrecipes",
+  "description": "用于管理食谱、计划膳食、建立购物清单等的应用程序！",
+  "homepage": "https://github.com/TandoorRecipes/recipes",
+  "author": "TandoorRecipes",
+  "app_features": [],
+  "subdomain": "tandoorrecipes",
+  "version": "0.0.1",
+  "iconPath": "lzc-app-icon.png",
+  "composePath": "docker-compose.yml",
+  "unsupported_platforms": [],
+  "lastRouteType": "from_compose",
+  "port_mappings": {
+    "nginx_recipes_80_80": {
+      "use": true,
+      "type": "http",
+      "path": "/",
+      "targetPath": "/"
+    }
+  },
+  "image_postgres_16-alpine": {
+    "originalImage": "postgres:16-alpine",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/library/postgres:b0193ab17e40d829",
+    "timestamp": "2025-04-01T17:02:02.116Z"
+  },
+  "db_recipes_volume_/var/lib/postgresql/data_action": "emptyDir",
+  "db_recipes_volume_/var/lib/postgresql/data_location": "app_data",
+  "image_vabene1111_recipes": {
+    "originalImage": "vabene1111/recipes",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/vabene1111/recipes:f28ca7be1b1a4e33",
+    "timestamp": "2025-04-01T17:02:52.940Z"
+  },
+  "web_recipes_volume_staticfiles_/opt/recipes/staticfiles_action": "emptyDir",
+  "web_recipes_volume_/opt/recipes/staticfiles_location": "app_data",
+  "web_recipes_volume_nginx_config_/opt/recipes/nginx/conf.d_action": "emptyDir",
+  "web_recipes_volume_/opt/recipes/nginx/conf.d_location": "app_data",
+  "web_recipes_volume_/opt/recipes/mediafiles_action": "emptyDir",
+  "web_recipes_volume_/opt/recipes/mediafiles_location": "app_data",
+  "image_nginx_mainline-alpine": {
+    "originalImage": "nginx:mainline-alpine",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/library/nginx:a71e0884a7f1192e",
+    "timestamp": "2025-04-01T17:03:12.081Z"
+  },
+  "nginx_recipes_volume_nginx_config_/etc/nginx/conf.d_action": "emptyDir",
+  "nginx_recipes_volume_/etc/nginx/conf.d_location": "app_data",
+  "nginx_recipes_volume_staticfiles_/static_action": "emptyDir",
+  "nginx_recipes_volume_/static_location": "app_data",
+  "nginx_recipes_volume_/media_action": "emptyDir",
+  "nginx_recipes_volume_/media_location": "app_data"
+}

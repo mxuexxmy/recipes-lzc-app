@@ -1,0 +1,61 @@
+lzc-sdk-version: "0.1"
+name: Tandoor
+package: xyz.mxue.tandoorrecipes
+version: 0.0.1
+description: 用于管理食谱、计划膳食、建立购物清单等的应用程序！
+homepage: https://github.com/TandoorRecipes/recipes
+author: TandoorRecipes
+application:
+  subdomain: tandoorrecipes
+  background_task: false
+  multi_instance: false
+  gpu_accel: false
+  kvm_accel: false
+  usb_accel: false
+  routes:
+    - /=http://nginx_recipes.xyz.mxue.tandoorrecipes.lzcapp:80/
+services:
+  db_recipes:
+    image: registry.lazycat.cloud/mxuexxmy/library/postgres:b0193ab17e40d829
+    environment:
+      - SECRET_KEY=n9chN2oDz5LdA/Rm7Iu0ieGz0L1EYM+IFPOrc0WTjZ32JU+aRU
+      - DB_ENGINE=django.db.backends.postgresql
+      - POSTGRES_HOST=db_recipes.xyz.mxue.tandoorrecipes.lzcapp
+      - POSTGRES_DB=djangodb
+      - POSTGRES_PORT=5432
+      - POSTGRES_USER=djangouser
+      - POSTGRES_PASSWORD=recipes
+    binds:
+      - /lzcapp/var/data:/var/lib/postgresql/data
+  web_recipes:
+    image: registry.lazycat.cloud/mxuexxmy/vabene1111/recipes:f28ca7be1b1a4e33
+    environment:
+      - SECRET_KEY=n9chN2oDz5LdA/Rm7Iu0ieGz0L1EYM+IFPOrc0WTjZ32JU+aRU
+      - DB_ENGINE=django.db.backends.postgresql
+      - POSTGRES_HOST=db_recipes.xyz.mxue.tandoorrecipes.lzcapp
+      - POSTGRES_DB=djangodb
+      - POSTGRES_PORT=5432
+      - POSTGRES_USER=djangouser
+      - POSTGRES_PASSWORD=recipes
+    depends_on:
+      - db_recipes
+    binds:
+      - /lzcapp/var/staticfiles:/opt/recipes/staticfiles
+      - /lzcapp/var/conf.d:/opt/recipes/nginx/conf.d
+      - /lzcapp/var/mediafiles:/opt/recipes/mediafiles
+  nginx_recipes:
+    image: registry.lazycat.cloud/mxuexxmy/library/nginx:a71e0884a7f1192e
+    environment:
+      - SECRET_KEY=n9chN2oDz5LdA/Rm7Iu0ieGz0L1EYM+IFPOrc0WTjZ32JU+aRU
+      - DB_ENGINE=django.db.backends.postgresql
+      - POSTGRES_HOST=db_recipes.xyz.mxue.tandoorrecipes.lzcapp
+      - POSTGRES_DB=djangodb
+      - POSTGRES_PORT=5432
+      - POSTGRES_USER=djangouser
+      - POSTGRES_PASSWORD=recipes
+    depends_on:
+      - web_recipes
+    binds:
+      - /lzcapp/var/conf.d:/etc/nginx/conf.d
+      - /lzcapp/var/static:/static
+      - /lzcapp/var/media:/media
